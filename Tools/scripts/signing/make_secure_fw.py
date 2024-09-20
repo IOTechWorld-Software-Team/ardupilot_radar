@@ -6,6 +6,7 @@ sign an ArduPilot APJ firmware with a private key
 import sys
 import struct
 import json, base64, zlib
+import make_secure_fw_abin as abin_sign
 
 try:
     import monocypher
@@ -79,6 +80,37 @@ img = img[:(offset + 16)] + desc + img[(offset + desc_len):]
 if len(img) != img_len:
     print("Error: Image length changed")
     sys.exit(1)
+
+# we get the image let's make MD5 now- 
+img_bkp = img
+# apj and abin same address apj_file
+imag_file_path = apj_file.split("/")
+j = imag_file_path[-1].split(".")
+j[-1] = "abin"
+x = f"{j[0]}.{j[-1]}"
+print(x)
+imag_file_path[-1] = x
+print(i)
+abin_path = ''
+for i in range(len(imag_file_path)):
+    if (i == len(imag_file_path)-1):
+        abin_path += imag_file_path[i]
+    else: 
+        abin_path += imag_file_path[i] + "/"
+
+print(f"abin_path {abin_path}")
+# abin_path
+# parse abin to get git id for now- 
+git_id = abin_sign.read_first_line(abin_path)
+print(git_id)
+md5_hash = "MD5: "
+md5_hash += abin_sign.md5_hash_of_image(img_bkp)
+print(md5_hash)
+print("--")#--
+abin_sign.overwrite_file(abin_path, git_id, md5_hash, "--", img_bkp)
+
+print(apj_file)
+    # apj = open(apj_file, 'r').read()
 
 print("Applying signature")
 

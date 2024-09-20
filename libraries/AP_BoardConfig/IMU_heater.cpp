@@ -110,7 +110,7 @@ void AP_BoardConfig::set_imu_temp(float current)
 #if 0
     gcs().send_text(MAV_SEVERITY_INFO, "Heater: Out=%.1f Temp=%.1f",
                     double(heater.output),
-                    double(avg));
+                    double(heater.temperature));
 #endif
 
 #if HAL_WITH_IO_MCU
