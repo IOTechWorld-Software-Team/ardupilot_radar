@@ -41,6 +41,7 @@
 
 #include <AP_Common/ExpandingString.h>
 #include <AP_Common/sorting.h>
+#include <AP_HAL_ChibiOS/CAN_BACKEND.h>
 
 #define LOG_TAG "CANMGR"
 #define LOG_BUFFER_SIZE 1024
@@ -259,6 +260,10 @@ void AP_CANManager::init()
 
         _drivers[drv_num]->init(drv_num, enable_filter);
     }
+    // initilised the can backend
+#if CONFIG_HAL_BOARD == HAL_BOARD_CHIBIOS
+    CAN_BACKEND::get_singleton().init();
+#endif
 }
 #else
 void AP_CANManager::init()
@@ -684,4 +689,3 @@ AP_CANManager& AP::can()
 }
 
 #endif
-

@@ -26,4 +26,12 @@ public:
     AP_Int8  ground_clearance_cm;
     AP_Int8  address;
     AP_Int8  orientation;
+    AP_Int16 glitch_cm;                             // glitch cm 
+    AP_Int8  glitch_samples_num;                     // glitch sample
+    AP_Int8  enable_filter;                          // enable filter
+    AP_Int16 time_check;                            // time check on arm
+    AP_Int8  pwm_pin;                                // pwm pin (an average will be good for future)
+    AP_Int16 pwm_check;                             // minimum pwm check
+    AP_Int8  enable_mov;                             // Enable moving average filter
+    AP_Int8  sm_count;                              // moving average sample count
 };

@@ -48,6 +48,7 @@
 # include <hal.h>
 #include <AP_CANManager/AP_CANManager.h>
 #include <AP_Common/ExpandingString.h>
+#include "CAN_BACKEND.h"
 
 # if defined(STM32H7XX) || defined(STM32G4)
 #include "CANFDIface.h"
@@ -942,6 +943,16 @@ bool CANIface::readRxFIFO(uint8_t fifo_index)
     /*
      * Store with timeout into the FIFO buffer
      */
+
+    // Filter frame based upon ROI frame id
+    uint16_t frame_id = (frame.id & AP_HAL::CANFrame::MaskStdID);
+    if (frame_id == CAN_BACKEND::ROI_FRAME::IRADAR_FRONT || frame_id == CAN_BACKEND::ROI_FRAME::IRADAR_REAR || frame_id == CAN_BACKEND::ROI_FRAME::IRADAR_TERRAIN) {
+        auto &backend = CAN_BACKEND::get_singleton();
+        if (backend.get_init_done()) {
+            backend.push_frame(frame);
+        }
+        return true;
+    }
 
     CanRxItem rx_item;
     rx_item.frame = frame;

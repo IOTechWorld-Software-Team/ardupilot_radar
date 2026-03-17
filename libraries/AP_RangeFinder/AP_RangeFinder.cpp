@@ -66,6 +66,7 @@
 #include <AP_Vehicle/AP_Vehicle_Type.h>
 #include <AP_HAL/I2CDevice.h>
 #include <AP_InternalError/AP_InternalError.h>
+#include "AP_RangeFinder_IRadar.h"
 
 extern const AP_HAL::HAL &hal;
 
@@ -539,7 +540,15 @@ void RangeFinder::detect_instance(uint8_t instance, uint8_t& serial_instance)
         _add_backend(new AP_RangeFinder_Benewake_CAN(state[instance], params[instance]), instance);
         break;
 #endif
-
+#if AP_RANGEFINDER_IRADAR_ENABLED
+#if CONFIG_HAL_BOARD == HAL_BOARD_CHIBIOS
+    case Type::IRADAR:
+      if(AP_RangeFinder_IRadar::detect()) {
+        _add_backend(new AP_RangeFinder_IRadar(state[instance], params[instance]), instance);
+      }
+      break;
+#endif
+#endif
 #if AP_RANGEFINDER_LUA_ENABLED
     case Type::Lua_Scripting:
         _add_backend(new AP_RangeFinder_Lua(state[instance], params[instance]), instance);
@@ -879,7 +888,24 @@ bool RangeFinder::prearm_healthy(char *failure_msg, const uint8_t failure_msg_le
             break;
         }
 #endif
-
+#if AP_RANGEFINDER_IRADAR_ENABLED
+#if CONFIG_HAL_BOARD == HAL_BOARD_CHIBIOS
+         case Type::IRADAR: {
+            switch(drivers[i]->status()) {
+            case Status::NoData:
+                // This sensor stops sending data if there is no relative motion. This will mostly happen during takeoff, before arming
+                // To avoid pre-arm failure, return true even though there is no data.
+                // This sensor also sends a "heartbeat" so we can differentiate between  "NoData" and "NotConnected"
+                return true;
+            case Status::NotConnected:
+                hal.util->snprintf(failure_msg, failure_msg_len, "Rangefinder %X: Not Connected", i + 1);
+                return false;
+            default:
+                break;
+            }  
+         } 
+#endif
+#endif
         default:
             break;
         }

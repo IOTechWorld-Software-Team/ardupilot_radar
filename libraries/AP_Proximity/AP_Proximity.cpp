@@ -34,6 +34,8 @@
 
 
 #include <AP_Logger/AP_Logger.h>
+#include "AP_Proximity_IRadar.h"
+#include <GCS_MAVLink/GCS.h>
 
 extern const AP_HAL::HAL &hal;
 
@@ -251,6 +253,12 @@ void AP_Proximity::init()
                 drivers[instance] = new AP_Proximity_LD06(*this, state[instance], params[instance], serial_instance);
                 serial_instance++;
             }
+            break;
+#endif
+#if HAL_MAX_CAN_PROTOCOL_DRIVERS
+        case Type::IRADAR_CAN:
+            state[instance].instance = instance;
+            drivers[instance] = new AP_Proximity_IRadar_CAN(*this, state[instance], params[instance]);
             break;
 #endif
         }

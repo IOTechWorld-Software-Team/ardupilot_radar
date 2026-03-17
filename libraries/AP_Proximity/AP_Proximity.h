@@ -90,6 +90,9 @@ public:
 #if AP_PROXIMITY_MR72_ENABLED
         MR72 = 17,
 #endif
+#if HAL_MAX_CAN_PROTOCOL_DRIVERS
+        IRADAR_CAN = 19,
+#endif
     };
 
     enum class Status {

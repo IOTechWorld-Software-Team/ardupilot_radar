@@ -133,6 +133,57 @@ const AP_Param::GroupInfo AP_RangeFinder_Params::var_info[] = {
     // @User: Advanced
     AP_GROUPINFO("ORIENT", 53, AP_RangeFinder_Params, orientation, AP_RANGEFINDER_DEFAULT_ORIENTATION),
 
+    // @Param: ENABLE_FILTER
+    // @DisplayName: Rangefinder enable filter
+    // @Description: Rangefinder enable filter
+    // @Values: 0: disable, 1: enable
+    // @User: Advanced
+    AP_GROUPINFO("ENFILT", 47, AP_RangeFinder_Params, enable_filter, 0),
+
+    // @Param: GLITCH_CM
+    // @DisplayName: Rangefinder glitch cm
+    // @Description: Rangefinder glitch cm
+    // @Values: 0 - 100
+    // @User: Advanced
+    AP_GROUPINFO("GLITCM", 52, AP_RangeFinder_Params, glitch_cm, 200),
+
+    // @Param: EN_MOV
+    // @DisplayName: Enable Moving filter sample count
+    // @Description: Enable Moving filter sample count
+    // @User: Advanced
+    AP_GROUPINFO("EN_MOV", 41, AP_RangeFinder_Params, enable_mov, 0),
+
+    // @Param: PWM_CHECK
+    // @DisplayName: Pwm check for garbage filter
+    // @Description: Pwm check for garbage filter
+    // @User: Advanced
+    AP_GROUPINFO("PWM_CK", 44, AP_RangeFinder_Params, pwm_check, 1400),
+
+    // @Param: TIME_CHECK
+    // @DisplayName: Time measure for garbage filter   
+    // @Description: Time measure for garbage filter
+    // @User: Advanced
+    AP_GROUPINFO("TIME_CK", 45, AP_RangeFinder_Params, time_check, 0),
+
+    // @Param: GLITCH_SAMPLES_NUM
+    // @DisplayName: Rangefinder glitch sample num
+    // @Description:  Rangefinder glitch sample num
+    // @Values: 0-100
+    // @User: Advanced
+    AP_GROUPINFO("GLITSM", 48, AP_RangeFinder_Params, glitch_samples_num, 3),
+
+    // @Param: SM_CNT
+    // @DisplayName: Moving filter sample count
+    // @Description: Moving filter sample count
+    // @User: Advanced
+    AP_GROUPINFO("SM_CNT", 42, AP_RangeFinder_Params, sm_count, 10),
+
+    // @Param: PWM_PIN
+    // @DisplayName: PWM pin for filter
+    // @Description: PWM pin for filtert
+    // @User: Advanced
+    AP_GROUPINFO("PWM_PIN", 43, AP_RangeFinder_Params, pwm_pin, 1),
+
     AP_GROUPEND
 };
 

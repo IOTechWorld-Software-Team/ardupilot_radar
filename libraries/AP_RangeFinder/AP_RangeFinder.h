@@ -177,6 +177,11 @@ public:
 #if AP_RANGEFINDER_SIM_ENABLED
         SIM = 100,
 #endif
+#if AP_RANGEFINDER_IRADAR_ENABLED
+#if CONFIG_HAL_BOARD == HAL_BOARD_CHIBIOS
+        IRADAR = 102,
+#endif
+#endif
     };
 
     enum class Function {
@@ -202,6 +207,7 @@ public:
         float distance_m;               // distance in meters
         int8_t signal_quality_pct;      // measurement quality in percent 0-100, -1 -> quality is unknown
         uint16_t voltage_mv;            // voltage in millivolts, if applicable, otherwise 0
+        uint16_t no_of_objects_;        // no of objects detected by radar
         enum RangeFinder::Status status; // sensor status
         uint8_t  range_valid_count;     // number of consecutive valid readings (maxes out at 10)
         uint32_t last_reading_ms;       // system time of last successful update from sensor
