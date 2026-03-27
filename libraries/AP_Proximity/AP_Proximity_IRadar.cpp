@@ -122,12 +122,12 @@ void AP_Proximity_IRadar_CAN::send_lat_lon(float latitude, float longitude, floa
     AP_HAL::CANFrame heading_frame((uint32_t) 0xAEF | heading_frame.FlagEFF, heading, (uint8_t)4);
     
     uint64_t tx_deadline = 1000;
-    int16_t success_frame1 = hal.can[0]->send(lat_lon_frame, tx_deadline, 0);
+    int16_t success_frame1 = hal.can[1]->send(lat_lon_frame, tx_deadline, 0);
     if (success_frame1 != 1) {
         gcs().send_text(MAV_SEVERITY_CRITICAL, "Failed to send lat/lon frame");
     }
 
-    int16_t success_frame2 = hal.can[0]->send(heading_frame, tx_deadline, 0);
+    int16_t success_frame2 = hal.can[1]->send(heading_frame, tx_deadline, 0);
     if (success_frame2 != 1) {
             gcs().send_text(MAV_SEVERITY_CRITICAL, "Failed to send heading frame");
     }
